@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2459a6">
+    <title>Employee Payroll System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            color: #243b64;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2459a6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2459a6;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Employee Hierarchy Payroll System</h1>
+
+    <h2>Add Employee</h2>
+
+    <form th:action="@{/employees}"
+          th:object="${employeeForm}" method="post">
+
+        <label>Employee Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Employee ID</label>
+        <input type="number" th:field="*{id}" required>
+
+        <label>Employee Type</label>
+        <select th:field="*{type}" required>
+            <option value="">Select Type</option>
+            <option value="manager">Manager</option>
+            <option value="developer">Developer</option>
+            <option value="intern">Intern</option>
+        </select>
+
+        <h3>Salary Details</h3>
+
+        <label>Basic Salary (Manager)</label>
+        <input type="number" step="0.01"
+               th:field="*{basicSalary}">
+
+        <label>Bonus (Manager)</label>
+        <input type="number" step="0.01"
+               th:field="*{bonus}">
+
+        <label>Hours Worked (Developer)</label>
+        <input type="number" step="0.01"
+               th:field="*{hours}">
+
+        <label>Hourly Rate (Developer)</label>
+        <input type="number" step="0.01"
+               th:field="*{hourlyRate}">
+
+        <label>Stipend (Intern)</label>
+        <input type="number" step="0.01"
+               th:field="*{stipend}">
+
+        <button type="submit">Add Employee</button>
+    </form>
+
+    <h2>Employee Details</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Salary</th>
+        </tr>
+
+        <tr th:each="employee : ${employees}">
+            <td th:text="${employee.id}"></td>
+            <td th:text="${employee.name}"></td>
+            <td th:text="${employee.employeeType}"></td>
+            <td th:text="${employee.calculateSalary()}"></td>
+        </tr>
+    </table>
+
+    <h2>
+        Total Payroll: ₹<span th:text="${totalPayroll}"></span>
+    </h2>
+
+</div>
+</body>
+</html>

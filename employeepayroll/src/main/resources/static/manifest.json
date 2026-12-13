@@ -1,0 +1,10 @@
+{
+  "name": "Employee Payroll System",
+  "short_name": "Employee Payroll",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f5fa",
+  "theme_color": "#2459a6",
+  "description": "Employee Hierarchy Payroll Management System"
+}
